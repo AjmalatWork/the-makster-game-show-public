@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<rect width="800" height="600" rx="40" fill="#14122b"/>
+<circle cx="170" cy="300" r="120" fill="#1e6bff"/>
+<text x="320" y="330" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="110" fill="#f4f1ff" text-anchor="middle">+</text>
+<circle cx="470" cy="300" r="120" fill="#ffd60a"/>
+<text x="640" y="330" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="110" fill="#f4f1ff" text-anchor="middle">= ?</text>
+</svg>

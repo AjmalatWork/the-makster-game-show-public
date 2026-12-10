@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400">
+<rect width="1000" height="400" rx="40" fill="#14122b"/>
+<rect x="27" y="140" width="116" height="130" rx="18" fill="#2a2360"/><text x="85" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="80" fill="#f4f1ff" text-anchor="middle">1</text>
+<rect x="165" y="140" width="116" height="130" rx="18" fill="#2a2360"/><text x="223" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="80" fill="#f4f1ff" text-anchor="middle">1</text>
+<rect x="303" y="140" width="116" height="130" rx="18" fill="#2a2360"/><text x="361" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="80" fill="#f4f1ff" text-anchor="middle">2</text>
+<rect x="441" y="140" width="116" height="130" rx="18" fill="#2a2360"/><text x="499" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="80" fill="#f4f1ff" text-anchor="middle">3</text>
+<rect x="579" y="140" width="116" height="130" rx="18" fill="#2a2360"/><text x="637" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="80" fill="#f4f1ff" text-anchor="middle">5</text>
+<rect x="717" y="140" width="116" height="130" rx="18" fill="#2a2360"/><text x="775" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="80" fill="#f4f1ff" text-anchor="middle">8</text>
+<rect x="855" y="140" width="116" height="130" rx="18" fill="#ffcc33"/><text x="913" y="235" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="80" fill="#14122b" text-anchor="middle">?</text>
+</svg>

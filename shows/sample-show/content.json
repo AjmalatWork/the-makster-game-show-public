@@ -1,0 +1,281 @@
+{
+  "show": {
+    "name": "Trivia Night Live",
+    "tagline": "Three players. One crown. No mercy."
+  },
+  "contestants": [
+    {
+      "name": "Alex",
+      "photo": "contestants/contestant1.svg"
+    },
+    {
+      "name": "Jordan",
+      "photo": "contestants/contestant2.svg"
+    },
+    {
+      "name": "Sam",
+      "photo": "contestants/contestant3.svg"
+    }
+  ],
+  "rules": [
+    "The Board\nFive categories, five questions each. Values run from 100 to 500: the harder the question, the bigger the points.",
+    "Buzzing In\nYour phone is your buzzer. It unlocks as soon as a question opens. First buzz to reach the server wins.",
+    "Points\nAnswer correctly and you bank the tile's full value. Then it's back to the board.",
+    "Answers With Parts\nSome questions want several things. Each one you name scores points. Then everyone else can buzz in to steal the rest.",
+    "Wrong Answers Cost You\nA wrong answer subtracts the tile's value and locks you out of that question. Everyone else gets a shot at it.",
+    "Round 2: The Final Question\nWager on your phone: up to your score, or up to the host's minimum if that's higher. Then everyone answers one question with a number. The closest guess wins their wager, and everyone else loses theirs. If two or more of you are equally close, you all win. Wagers stay secret until the big reveal.",
+    "The Crown\nMost points at the end takes the title."
+  ],
+  "categories": [
+    {
+      "name": "Around the World",
+      "tiles": [
+        {
+          "value": 100,
+          "question": "What is the capital of Japan?",
+          "answer": "Tokyo",
+          "host_note": ""
+        },
+        {
+          "value": 200,
+          "question": "Which is the longest river in Africa?",
+          "answer": "The Nile",
+          "host_note": ""
+        },
+        {
+          "value": 300,
+          "question": "Which two countries share the longest international border in the world?",
+          "answer": "Canada and the United States",
+          "host_note": "150 for each country.",
+          "parts": [
+            "Canada",
+            "United States"
+          ]
+        },
+        {
+          "value": 400,
+          "question": "Counting its overseas territories, which country has the most time zones?",
+          "answer": "France",
+          "host_note": "12 time zones, thanks to its overseas territories."
+        },
+        {
+          "value": 500,
+          "question": "Name all five Great Lakes of North America.",
+          "answer": "Superior, Michigan, Huron, Erie, Ontario",
+          "host_note": "100 per lake.",
+          "parts": [
+            "Superior",
+            "Michigan",
+            "Huron",
+            "Erie",
+            "Ontario"
+          ],
+          "part_points": 100
+        }
+      ]
+    },
+    {
+      "name": "Picture This",
+      "tiles": [
+        {
+          "value": 100,
+          "question": "How many triangles are in this picture?",
+          "answer": "5",
+          "host_note": "Picture first: press Show question when everyone has had a look.",
+          "image": "questions/shapes.svg",
+          "image_timing": "image_first"
+        },
+        {
+          "value": 200,
+          "question": "What time does this clock show?",
+          "answer": "3:45 (quarter to four)",
+          "host_note": "Picture and question together.",
+          "image": "questions/clock.svg",
+          "image_timing": "together"
+        },
+        {
+          "value": 300,
+          "question": "X to move and win. Which square should X take?",
+          "answer": "Middle row, right column",
+          "host_note": "Question first: press Show image. The answer picture shows the winning line.",
+          "image": "questions/tic-tac-toe.svg",
+          "image_timing": "question_first",
+          "answer_image": "questions/tic-tac-toe-answer.svg"
+        },
+        {
+          "value": 400,
+          "question": "Mix these two paint colours. What colour do you get?",
+          "answer": "Green",
+          "host_note": "",
+          "image": "questions/paint-mix.svg",
+          "image_timing": "image_first"
+        },
+        {
+          "value": 500,
+          "question": "What number comes next?",
+          "answer": "13",
+          "host_note": "Each number is the sum of the two before it (the Fibonacci sequence).",
+          "image": "questions/sequence.svg",
+          "image_timing": "image_first"
+        }
+      ]
+    },
+    {
+      "name": "Sounds & Science",
+      "tiles": [
+        {
+          "value": 100,
+          "question": "Which gas do plants take in from the air to make their food?",
+          "answer": "Carbon dioxide",
+          "host_note": ""
+        },
+        {
+          "value": 200,
+          "question": "Name That Tune! Name this famous melody.",
+          "answer": "Ode to Joy (Beethoven's 9th Symphony)",
+          "host_note": "Audio question: press 'Play audio'.",
+          "audio": "questions/name-that-tune.wav"
+        },
+        {
+          "value": 300,
+          "question": "What is the chemical symbol for gold?",
+          "answer": "Au",
+          "host_note": ""
+        },
+        {
+          "value": 400,
+          "question": "How many bones are in the adult human body?",
+          "answer": "206",
+          "host_note": ""
+        },
+        {
+          "value": 500,
+          "question": "Name the three primary colours of light.",
+          "answer": "Red, green and blue",
+          "host_note": "About 167 per colour: all three win the full 500.",
+          "parts": [
+            "Red",
+            "Green",
+            "Blue"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Games & Sport",
+      "tiles": [
+        {
+          "value": 100,
+          "question": "In chess, which piece can only ever move diagonally?",
+          "answer": "The bishop",
+          "host_note": ""
+        },
+        {
+          "value": 200,
+          "question": "How many players does each football (soccer) team have on the pitch?",
+          "answer": "11",
+          "host_note": ""
+        },
+        {
+          "value": 300,
+          "question": "Under classic Monopoly rules, how much do you collect for passing GO?",
+          "answer": "$200",
+          "host_note": ""
+        },
+        {
+          "value": 400,
+          "question": "In standard English Scrabble, how many points is the letter Q worth?",
+          "answer": "10 points",
+          "host_note": "Z is also 10."
+        },
+        {
+          "value": 500,
+          "question": "Name the five colours of the Olympic rings.",
+          "answer": "Blue, yellow, black, green, red",
+          "host_note": "100 per colour.",
+          "parts": [
+            "Blue",
+            "Yellow",
+            "Black",
+            "Green",
+            "Red"
+          ],
+          "part_points": 100
+        }
+      ]
+    },
+    {
+      "name": "Wordplay",
+      "tiles": [
+        {
+          "value": 100,
+          "question": "Which word for midday reads the same forwards and backwards?",
+          "answer": "Noon",
+          "host_note": ""
+        },
+        {
+          "value": 200,
+          "question": "Unscramble TSIENL to make a word that means quiet.",
+          "answer": "Silent",
+          "host_note": "Listen, enlist and tinsel use the same letters but don't mean quiet."
+        },
+        {
+          "value": 300,
+          "double": true,
+          "question": "Which five-letter word becomes shorter when you add two letters to it?",
+          "answer": "Short (shorter)",
+          "host_note": "Double points tile."
+        },
+        {
+          "value": 400,
+          "question": "What is a group of crows called?",
+          "answer": "A murder",
+          "host_note": ""
+        },
+        {
+          "value": 500,
+          "question": "What do you call a word made from the first letters of other words, said as a word, like NASA?",
+          "answer": "An acronym",
+          "host_note": "Initialism is close but not right: those are said letter by letter (like FBI)."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "question": "How tall is Mount Everest, in metres?",
+    "answer": 8849,
+    "unit": "m",
+    "host_note": "8,848.86 m, from the 2020 survey by China and Nepal."
+  },
+  "tiebreakers": [
+    {
+      "question": "How tall is the Eiffel Tower, in metres?",
+      "answer": 330,
+      "unit": "m",
+      "host_note": ""
+    },
+    {
+      "question": "In what year did people first walk on the Moon?",
+      "answer": 1969,
+      "unit": "",
+      "host_note": "Backup, only if the first one is a dead heat."
+    }
+  ],
+  "settings": {
+    "wrong_answer_penalty": true,
+    "reveal_answer_on_correct": false,
+    "auto_open_buzzers_on_question": true,
+    "auto_open_buzzers_after_media": true,
+    "round2_max_guesses": 3,
+    "round2_hint_scaling": false,
+    "round2_hint_multipliers": [
+      1,
+      0.8,
+      0.6,
+      0.4,
+      0.2
+    ],
+    "round2_wager_floor": 500,
+    "double_multiplier": 2
+  }
+}

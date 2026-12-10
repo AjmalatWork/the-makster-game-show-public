@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#07051a">
+<title>Makster Buzzer</title>
+<style>
+  :root { --bg: #07051a; --panel: #1b1450; --gold: #ffcc33; --ink: #f6f3ff; --muted: #a99ee0; --red: #ff3b5c; --green: #2ee59d; --pink: #ff3d8b;
+    --head: "Segoe UI Black", "Arial Black", system-ui, -apple-system, sans-serif; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; overscroll-behavior: none; }
+  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom); }
+  .hidden { display: none !important; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px; gap: 12px; }
+  .show { font-family: var(--head); font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--red); flex: none; }
+  .dot.on { background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+  /* seat picker */
+  #pick h1 { font-family: var(--head); font-size: 30px; text-transform: uppercase; text-align: center; margin: 18px 0 6px; }
+  #pick p { text-align: center; color: var(--muted); margin: 0 0 20px; }
+  .seats { display: grid; gap: 14px; }
+  .seat { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 18px; border: 2px solid rgba(255,255,255,.12); background: var(--panel); color: var(--ink);
+    font: 800 26px var(--head); text-transform: uppercase; text-align: left; width: 100%; }
+  .seat img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #2a1d78; }
+  .seat small { display: block; font: 500 14px system-ui, sans-serif; color: var(--muted); text-transform: none; }
+  .seat:active { transform: scale(.98); }
+
+  /* buzzer */
+  #buzzer { flex: 1; display: flex; flex-direction: column; }
+  .me { display: flex; align-items: center; gap: 14px; }
+  .me img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
+  .me .nm { font: 800 22px var(--head); text-transform: uppercase; line-height: 1; }
+  .me .sc { color: var(--gold); font: 800 18px var(--head); }
+  .wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px 0; }
+  #btn { width: min(84vw, 62vh, 440px); aspect-ratio: 1; border-radius: 50%; border: 0; font: 900 clamp(40px, 12vw, 68px) var(--head); text-transform: uppercase; color: #fff;
+    background: radial-gradient(circle at 35% 30%, #555 0%, #2c2c3a 55%, #18181f 100%); box-shadow: 0 14px 0 #0c0c12, 0 30px 50px rgba(0,0,0,.6); transition: transform .06s, background .2s;
+    touch-action: none; -webkit-user-select: none; user-select: none; line-height: 1.05; padding: 20px; }
+  #btn.open { background: radial-gradient(circle at 35% 30%, #ff8a9c 0%, #ff2448 50%, #b3001f 100%); box-shadow: 0 14px 0 #6b0013, 0 0 60px rgba(255,36,72,.6), 0 30px 50px rgba(0,0,0,.6); animation: pulse 1s infinite ease-in-out; }
+  #btn.pressed { transform: translateY(10px); box-shadow: 0 4px 0 #6b0013, 0 10px 20px rgba(0,0,0,.6); animation: none; }
+  #btn.won { background: radial-gradient(circle at 35% 30%, #a6ffd9 0%, #2ee59d 50%, #00875a 100%); box-shadow: 0 14px 0 #00502f, 0 0 80px rgba(46,229,157,.7); color: #00331f; animation: none; }
+  #btn.lost { background: radial-gradient(circle at 35% 30%, #444 0%, #26232e 60%, #141218 100%); color: #8d88a3; animation: none; }
+  #btn.out { background: radial-gradient(circle at 35% 30%, #5a2230 0%, #34121b 60%, #1c0a0f 100%); color: #ff8a9c; animation: none; }
+  #btn small { display: block; font: 700 clamp(14px, 4vw, 20px) system-ui, sans-serif; text-transform: none; margin-top: 8px; opacity: .9; }
+  @keyframes pulse { 50% { transform: scale(1.04); } }
+  .status { text-align: center; font-size: 18px; color: var(--muted); min-height: 28px; padding-bottom: 10px; }
+  .foot { display: flex; justify-content: center; padding-bottom: 14px; }
+  .link { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 15px; padding: 8px; }
+  /* wager / tiebreaker forms */
+  .form { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; padding-top: 22px; }
+  .form h2 { font: 900 26px var(--head); text-transform: uppercase; text-align: center; margin: 0; }
+  .form .q { text-align: center; font-size: 21px; line-height: 1.35; }
+  .form .info { text-align: center; color: var(--muted); font-size: 16px; }
+  .form input { width: 100%; font: 900 40px var(--head); text-align: center; padding: 14px; border-radius: 18px; border: 3px solid rgba(255,255,255,.18); background: #0e0c28; color: var(--gold);
+    -webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; }
+  .form input:focus { outline: none; border-color: var(--gold); }
+  .quick { display: flex; gap: 10px; }
+  .quick button { flex: 1; font-weight: 800; font-size: 17px; padding: 14px 6px; border-radius: 14px; border: 2px solid rgba(255,255,255,.15); background: var(--panel); color: var(--ink); }
+  .submit { font: 900 24px var(--head); text-transform: uppercase; padding: 18px; border-radius: 18px; border: 0; background: var(--gold); color: #2a1400; }
+  .submit:active, .quick button:active { transform: scale(.97); }
+  .saved { text-align: center; font-weight: 800; font-size: 19px; min-height: 26px; color: var(--green); }
+  .saved.err { color: var(--red); }
+  #offline { position: fixed; left: 12px; right: 12px; top: 12px; background: var(--red); color: #fff; padding: 12px; border-radius: 12px; text-align: center; font-weight: 700; z-index: 5; }
+</style>
+</head>
+<body>
+  <div id="offline" class="hidden">Reconnecting… stay on this page</div>
+  <header><div class="show" id="showName">The Makster Game Show</div><div class="dot" id="dot"></div></header>
+
+  <section id="pick" class="hidden">
+    <h1>Who are you?</h1>
+    <p>Tap your name to claim your buzzer.</p>
+    <div class="seats" id="seats"></div>
+  </section>
+
+  <section id="buzzer" class="hidden">
+    <div class="me"><img id="meImg" alt=""><div><div class="nm" id="meName"></div><div class="sc" id="meScore"></div></div></div>
+    <div class="wrap" id="buzzWrap"><button id="btn" type="button">Wait</button></div>
+    <form class="form hidden" id="form" novalidate>
+      <h2 id="formTitle"></h2>
+      <div class="q" id="formQuestion"></div>
+      <div class="info" id="formInfo"></div>
+      <input id="amount" type="text" autocomplete="off" aria-label="Your number">
+      <div class="quick" id="quick"></div>
+      <button class="submit" id="submit" type="submit">Lock it in</button>
+      <div class="saved" id="saved" role="status"></div>
+    </form>
+    <div class="status" id="status"></div>
+    <div class="foot"><button class="link" id="change" type="button">Not you? Change player</button></div>
+  </section>
+
+<script src="/static/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { esc, fmtScore } = window.Makster;
+  const $ = (s) => document.querySelector(s);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
+  };
+  let clientId = store.get('makster.clientId');
+  if (!clientId) { clientId = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('makster.clientId', clientId); }
+  let seat = store.get('makster.seat');
+  seat = seat === null ? null : Number(seat);
+  let S = null;
+  let joined = false;
+  let pending = false;     // buzz sent, waiting for the server
+  let formKey = '';        // which wager / tiebreaker question the form is showing
+  let formError = '';
+
+  const conn = window.Makster.connect('buzz', {
+    onOpen() {
+      $('#offline').classList.add('hidden'); $('#dot').classList.add('on');
+      joined = false;
+      if (seat !== null) conn.send({ type: 'join', seat, clientId });
+    },
+    onClose() { $('#offline').classList.remove('hidden'); $('#dot').classList.remove('on'); joined = false; pending = false; render(); },
+    onMessage(m) {
+      if (m.type === 'state') {
+        const prevRun = S && S.runId;
+        S = m.view;
+        if (seat !== null && seat >= S.contestants.length) { seat = null; store.del('makster.seat'); }
+        if (prevRun && prevRun !== S.runId) formKey = '';
+        render();
+      } else if (m.type === 'joined') {
+        joined = !!m.ok;
+        if (!m.ok) { seat = null; store.del('makster.seat'); }
+        render();
+      } else if (m.type === 'kicked') {
+        joined = false; seat = null; store.del('makster.seat');
+        alert('Another phone just took this player. Pick your name again.');
+        render();
+      } else if (m.type === 'submitResult') {
+        formError = m.ok ? '' : m.error;
+        if (m.ok) { $('#amount').blur(); if (navigator.vibrate) navigator.vibrate(40); }
+        render();
+      } else if (m.type === 'buzzResult') {
+        pending = false;
+        if (m.ok && navigator.vibrate) navigator.vibrate([80, 40, 80]);
+        render();
+      }
+    }
+  });
+
+  function photo(c, i) {
+    if (c.photo) return c.photo;
+    const colors = ['#ff5f6d', '#00c6ff', '#f7b733', '#2ee59d', '#b06ab3', '#ff9f1c'];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${colors[i % 6]}"/><text x="50" y="66" font-family="Arial Black,Arial" font-size="48" fill="#fff" text-anchor="middle">${esc(c.name.charAt(0).toUpperCase())}</text></svg>`;
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+
+  function render() {
+    if (!S) return;
+    $('#showName').textContent = S.show.name;
+    if (seat === null) {
+      $('#pick').classList.remove('hidden');
+      $('#buzzer').classList.add('hidden');
+      const sig = S.contestants.map((c) => c.name + c.photo).join('|');
+      if ($('#seats').dataset.sig !== sig) {
+        $('#seats').dataset.sig = sig;
+        $('#seats').innerHTML = S.contestants.map((c, i) => `<button class="seat" data-seat="${i}"><img src="${esc(photo(c, i))}" alt=""><span>${esc(c.name)}<small>Player ${i + 1}</small></span></button>`).join('');
+      }
+      return;
+    }
+    $('#pick').classList.add('hidden');
+    $('#buzzer').classList.remove('hidden');
+    const me = S.contestants[seat];
+    $('#meImg').src = photo(me, seat);
+    $('#meName').textContent = me.name;
+    $('#meScore').textContent = `${fmtScore(me.score)} pts`;
+
+    if (renderForm()) { $('#status').textContent = conn.ready && joined ? '' : 'Connecting…'; return; }
+
+    const b = S.buzz;
+    const btn = $('#btn');
+    let cls = ''; let label = 'Wait'; let sub = ''; let status = '';
+    const eligible = !b.lockedOut.includes(seat) && (!b.eligible || b.eligible.includes(seat));
+    const activeContext = S.buzzTest || S.question;
+    if (!conn.ready || !joined) { label = '…'; status = 'Connecting…'; }
+    else if (b.by === seat) { cls = 'won'; label = 'You’re in!'; sub = S.buzzTest ? 'Buzzer works ✓' : 'Answer out loud'; }
+    else if (b.by !== null) { cls = 'lost'; label = 'Too slow'; sub = `${S.contestants[b.by].name} buzzed`; }
+    else if (activeContext && !eligible) { cls = 'out'; label = 'Locked out'; sub = 'Wrong answer this time'; }
+    else if (b.open) { cls = 'open'; label = S.buzzTest ? 'Test!' : 'Buzz!'; }
+    else {
+      label = 'Wait'; sub = 'Buzzers are locked';
+      if (S.screen.name === 'r2turn') status = 'Round 2: guesses are spoken out loud';
+      if (S.screen.name === 'r2final') { label = 'Get ready'; sub = 'The final question is coming'; }
+      if (S.screen.name === 'tiebreak') { label = 'Sit tight'; sub = 'You are not in this tiebreaker'; }
+    }
+    if (pending && cls === 'open') cls = 'open pressed';
+    btn.className = cls;
+    btn.innerHTML = `${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ''}`;
+    $('#status').textContent = status;
+  }
+
+  // Round 2 wager or tiebreaker guess. Returns false when the normal buzzer should show instead.
+  function renderForm() {
+    const me = S.me && S.me.seat === seat ? S.me : null;
+    let mode = null;
+    if (me && joined && !S.buzzTest) {
+      if (me.fq) mode = 'final';
+      else if (me.tb && me.tb.eligible) mode = 'guess';
+      else if (me.wager && me.wager.editable) mode = 'wager';
+    }
+    $('#form').classList.toggle('hidden', !mode);
+    $('#buzzWrap').classList.toggle('hidden', !!mode);
+    if (!mode) { formKey = ''; return false; }
+
+    const input = $('#amount');
+    const key = mode === 'wager' ? `w:${S.runId}:${me.wager.turn}` : mode === 'final' ? `f:${S.runId}` : `g:${S.runId}:${S.tb.idx}`;
+    const current = mode === 'wager' ? me.wager.amount : mode === 'final' ? me.fq.value : me.tb.value;
+    if (formKey !== key) {
+      formKey = key; formError = '';
+      input.value = current === null ? '' : String(current);
+      input.setAttribute('inputmode', mode === 'wager' ? 'numeric' : 'decimal');
+    }
+    const closed = (mode === 'guess' && S.tb.revealed) || (mode === 'final' && !me.fq.open);
+    if (mode === 'final') {
+      $('#formTitle').textContent = 'Final question';
+      $('#formQuestion').textContent = S.fq.question || '';
+      $('#formInfo').textContent = closed ? 'Answers are closed. Watch the TV!' : `Closest guess wins your wager${S.fq.unit ? ` · answer in ${S.fq.unit}` : ''}.`;
+    } else if (mode === 'wager') {
+      $('#formTitle').textContent = 'Place your wager';
+      $('#formQuestion').textContent = '';
+      $('#formInfo').textContent = `You can wager 0 to ${me.wager.max.toLocaleString()} points. You can change it until ${S.fq ? 'the question is shown' : 'your turn starts'}.`;
+      const q = $('#quick');
+      if (q.dataset.max !== String(me.wager.max)) {
+        q.dataset.max = me.wager.max;
+        const max = me.wager.max;
+        q.innerHTML = [['0', 0], ['Half', Math.floor(max / 2)], [`All in (${max.toLocaleString()})`, max]].map(([l, v]) => `<button type="button" data-v="${v}">${esc(l)}</button>`).join('');
+      }
+    } else {
+      $('#formTitle').textContent = 'Tiebreaker';
+      $('#formQuestion').textContent = S.tb.question || '';
+      $('#formInfo').textContent = closed ? 'Answers are closed. Watch the TV!' : `Closest guess wins${S.tb.unit ? ` · answer in ${S.tb.unit}` : ''}.`;
+    }
+    $('#quick').classList.toggle('hidden', mode !== 'wager');
+    input.disabled = closed;
+    $('#submit').classList.toggle('hidden', closed);
+    const saved = $('#saved');
+    saved.classList.toggle('err', !!formError);
+    saved.textContent = formError || (current === null ? '' : `Locked in: ${Number(current).toLocaleString()} ✓`);
+    $('#submit').textContent = current === null ? 'Lock it in' : mode === 'wager' ? 'Change my wager' : 'Change my answer';
+    return true;
+  }
+
+  function submitForm() {
+    const raw = $('#amount').value.replace(/,/g, '').trim();
+    const num = Number(raw);
+    if (raw === '' || !Number.isFinite(num)) { formError = 'Type a number first.'; render(); return; }
+    formError = '';
+    const msg = formKey.startsWith('w:') ? { type: 'wager', turn: S.me.wager.turn, amount: num } : { type: 'guess', value: num };
+    if (!conn.send(msg)) { formError = 'Not connected. Try again in a moment.'; render(); }
+  }
+  $('#form').addEventListener('submit', (e) => { e.preventDefault(); submitForm(); });
+  $('#amount').addEventListener('input', () => { if (formError) { formError = ''; render(); } });
+  $('#quick').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-v]');
+    if (!b) return;
+    $('#amount').value = b.dataset.v;
+    submitForm();
+  });
+
+  $('#seats').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-seat]');
+    if (!b) return;
+    seat = Number(b.dataset.seat);
+    store.set('makster.seat', String(seat));
+    conn.send({ type: 'join', seat, clientId });
+    render();
+  });
+  $('#change').addEventListener('click', () => {
+    conn.send({ type: 'leave' });
+    seat = null; joined = false; store.del('makster.seat');
+    render();
+  });
+
+  // Fire on the earliest touch event for the lowest latency. Always send: the server decides who was first.
+  function press(e) {
+    e.preventDefault();
+    if (seat === null) return;
+    const ok = conn.send({ type: 'buzz', seat, t: Date.now() });
+    if (ok) {
+      pending = true;
+      if (navigator.vibrate) navigator.vibrate(30);
+      render();
+      setTimeout(() => { if (pending) { pending = false; render(); } }, 1500);
+    }
+  }
+  const btn = $('#btn');
+  if (window.PointerEvent) btn.addEventListener('pointerdown', press);
+  else { btn.addEventListener('touchstart', press, { passive: false }); btn.addEventListener('mousedown', press); }
+  btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  // Space/Enter also buzz (handy for testing on a laptop).
+  document.addEventListener('keydown', (e) => {
+    if (/^(INPUT|BUTTON|TEXTAREA)$/.test(e.target.tagName) || !$('#form').classList.contains('hidden')) return;
+    if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) press(e);
+  });
+})();
+</script>
+</body>
+</html>

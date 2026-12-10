@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makster Show · Display</title>
+<link rel="stylesheet" href="/static/display.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="bg">
+      <div class="glow g1"></div><div class="glow g2"></div>
+      <div class="beam beam-l"></div><div class="beam beam-r"></div>
+      <div class="floor"></div>
+    </div>
+    <div id="screens"></div>
+    <div id="scorebar"></div>
+    <div id="flash"></div>
+    <div id="testOverlay"></div>
+    <div id="qrOverlay"></div>
+    <canvas id="confetti" width="1920" height="1080"></canvas>
+  </div>
+</div>
+
+<div id="startOverlay">
+  <div class="start-card">
+    <div class="start-title">Display ready</div>
+    <p id="preloadStatus">Loading media…</p>
+    <button id="startBtn">Start display (full screen + sound)</button>
+    <p class="start-hint">Click once so the browser allows sound. Press <b>F</b> any time to toggle full screen.</p>
+  </div>
+</div>
+<div id="conn" class="hidden">Reconnecting to the show server…</div>
+<div id="authGate" class="hidden">
+  <div class="start-card">
+    <div class="start-title">TV link needed</div>
+    <p>This screen is for the TV. Contestants, use the buzzer page instead: <a href="/buzz">open the buzzer</a></p>
+    <p class="start-hint">Hosting from another device? Use the "TV display (another device)" link on the host panel.</p>
+  </div>
+</div>
+
+<script src="/static/common.js"></script>
+<script src="/static/display.js"></script>
+</body>
+</html>
